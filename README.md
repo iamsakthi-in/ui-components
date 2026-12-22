@@ -18,6 +18,14 @@ People choose PDF, Excel or CSV, and a small printer prints the report while it 
 
 [See the code](export-report)
 
+## Appointment booking
+
+[![A violet desk calendar with a rubber stamp above it](appointment-booking/preview.jpg)](appointment-booking)
+
+People choose a day and a free time on a desk calendar, and a rubber stamp books it. If someone else was faster, the nearest free time is offered.
+
+[See the code](appointment-booking)
+
 All made with React, GSAP and plain CSS.
 
 ## How to use a component

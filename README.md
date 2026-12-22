@@ -26,6 +26,14 @@ People choose a day and a free time on a desk calendar, and a rubber stamp books
 
 [See the code](appointment-booking)
 
+## Coupon apply
+
+[![The end of a green coupon ticket falling onto a paper bill](coupon-apply/preview.jpg)](coupon-apply)
+
+When the coupon works, the end of the ticket tears off and lands on the bill, and the total goes down. When it does not work, the ticket says why.
+
+[See the code](coupon-apply)
+
 All made with React, GSAP and plain CSS.
 
 ## How to use a component

@@ -10,7 +10,15 @@ Deleted files drop into a glass bin and wait there for five seconds. Undo puts e
 
 [Try it](https://iamsakthi.in/components/delete-with-undo/) or [see the code](delete-with-undo)
 
-Made with React, GSAP and plain CSS.
+## Export report
+
+[![A blue printer printing a sales report](export-report/preview.jpg)](export-report)
+
+People choose PDF, Excel or CSV, and a small printer prints the report while it is being made. On a computer, the finished file flies to the browser's downloads.
+
+[See the code](export-report)
+
+All made with React, GSAP and plain CSS.
 
 ## How to use a component
 

@@ -34,6 +34,14 @@ When the coupon works, the end of the ticket tears off and lands on the bill, an
 
 [See the code](coupon-apply)
 
+## File upload
+
+[![A glass dashboard with an orange folder, a live speed chart and three files uploading](file-upload/preview.jpg)](file-upload)
+
+Files sink into a glass folder while a chart shows the live speed. When the internet goes off, each file waits, and later it continues from the same place. Works on phone, tablet and desktop.
+
+[See the code](file-upload)
+
 All made with React, GSAP and plain CSS.
 
 ## How to use a component

@@ -42,6 +42,14 @@ Files sink into a glass folder while a chart shows the live speed. When the inte
 
 [See the code](file-upload)
 
+## OTP input
+
+[![A paper envelope with a red wax seal, next to six boxes with yellow number tiles](otp-input/preview.jpg)](otp-input)
+
+Paste the code and the numbers jump out of an envelope into the boxes. A wrong code falls out again and says how many tries are left. Works on phone, tablet and desktop.
+
+[See the code](otp-input)
+
 All made with React, GSAP and plain CSS.
 
 ## How to use a component

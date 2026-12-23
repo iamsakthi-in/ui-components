@@ -50,6 +50,14 @@ Paste the code and the numbers jump out of an envelope into the boxes. A wrong c
 
 [See the code](otp-input)
 
+## Order tracking
+
+[![A delivery rider on a red scooter in a yellow city, with a line of four stops on the road below](order-tracking/preview.jpg)](order-tracking)
+
+A scooter rides through the city, and the road below it is the progress line. When the order is late, it rains and the new time shows next to the old one. Works on phone, tablet and desktop.
+
+[See the code](order-tracking)
+
 All made with React, GSAP and plain CSS.
 
 ## How to use a component

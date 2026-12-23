@@ -42,7 +42,8 @@ export function useOtpInput(options) {
 
   // Answers come later, so they read the newest options from here.
   const latest = useRef(options);
-  useLayoutEffect(() => { latest.current = options; });
+  const stepNow = useRef(step);
+  useLayoutEffect(() => { latest.current = options; stepNow.current = step; });
 
   const feedback = (name) => {
     if (latest.current.sound) playSound(name);
@@ -113,16 +114,21 @@ export function useOtpInput(options) {
 
   const resend = async () => {
     if (resendIn || sending || step === 'open') return;
+    const old = valueNow.current;
     setSending(true);
+    if (step === 'wrong') { setStep('typing'); setNote(''); }
     feedback('send');
     try {
       await Promise.all([latest.current.onResend?.(), animations.current?.swap()]);
-      control.current?.abort();
-      change('', { quiet: true });
-      setStep((now) => (now === 'wait' ? now : 'typing'));
-      setNote(words.sent);
       startResend(resendAfter);
-      input.current?.focus({ preventScroll: true });
+      // The old code goes away. A code that was typed in the meantime stays.
+      if (stepNow.current !== 'open' && ['', old].includes(valueNow.current)) {
+        control.current?.abort();
+        change('', { quiet: true });
+        setStep((now) => (now === 'wait' ? now : 'typing'));
+        setNote(words.sent);
+        input.current?.focus({ preventScroll: true });
+      }
     } catch (error) {
       console.warn('The new code was not sent:', error);
       setNote(words.notSent);

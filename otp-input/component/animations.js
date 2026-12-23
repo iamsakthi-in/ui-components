@@ -9,6 +9,7 @@ export function createAnimations(root) {
   const flap = () => find('flap');
   const falling = new Set();
   let entrance;
+  let leaving;
 
   // The flap turns over the top edge. Halfway it changes from behind the letter to in front of it.
   const turnFlap = (timeline, open, at) => timeline
@@ -88,10 +89,11 @@ export function createAnimations(root) {
     close() {
       if (calm()) { shut(); return Promise.resolve(); }
       entrance?.progress(1);
+      leaving?.progress(1);
       const timeline = gsap.timeline();
       timeline
         .to(find('seal'), { scale: 0, duration: 0.2, ease: 'power2.in' }, 0)
-        .to(find('badge'), { scale: 0, duration: 0.2 }, 0)
+        .to(find('badge'), { scale: 0, autoAlpha: 0, duration: 0.2 }, 0)
         .to(find('letter'), { yPercent: 72, duration: 0.36, ease: 'power2.in' }, 0.02);
       turnFlap(timeline, false, 0.14);
       return timeline
@@ -109,17 +111,22 @@ export function createAnimations(root) {
       entrance?.progress(1);
       const away = root.offsetWidth * 0.5 + find('mail').offsetWidth;
       const timeline = gsap.timeline();
-      timeline.to(find('letter'), { yPercent: 72, duration: 0.28, ease: 'power2.in' }, 0);
+      leaving = timeline;
+      timeline
+        .to(find('letter'), { yPercent: 72, duration: 0.28, ease: 'power2.in' }, 0)
+        .to(find('badge'), { scale: 0, autoAlpha: 0, duration: 0.2 }, 0);
       turnFlap(timeline, false, 0.06);
       timeline
         .to(find('mail'), { x: away, rotation: 16, duration: 0.42, ease: 'power2.in' }, 0.5)
         .fromTo(find('mail'), { x: -away, rotation: -16 }, { x: 0, rotation: 0, duration: 0.6, ease: 'back.out(1.2)', immediateRender: false }, 0.98);
       openUp(timeline, 1.35);
+      timeline.to(find('badge'), { scale: 1, autoAlpha: 1, duration: 0.45, ease: 'back.out(3)' }, 2.05);
       await timeline;
     },
 
     stop() {
       entrance?.kill();
+      leaving?.kill();
       falling.forEach((copy) => copy.remove());
       gsap.killTweensOf(root.querySelectorAll('*'));
     },
